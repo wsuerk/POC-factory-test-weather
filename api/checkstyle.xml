@@ -19,7 +19,9 @@
     <module name="SimplifyBooleanExpression"/>
     <module name="SimplifyBooleanReturn"/>
     <module name="TypeName"/>
-    <module name="MethodName"/>
+    <module name="MethodName">
+      <property name="format" value="^(SC[0-9]{4}_[a-zA-Z0-9_]+|[a-z][a-zA-Z0-9]*)$"/>
+    </module>
     <module name="ConstantName"/>
     <module name="LocalVariableName"/>
     <module name="MemberName"/>
