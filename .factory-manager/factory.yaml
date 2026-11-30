@@ -91,6 +91,7 @@ stations:
     phase: build
     check: script
     script: .factory-manager/scripts/build-and-test.sh
+    reports: tests
     on_fail: implementer
 
   - id: lint
