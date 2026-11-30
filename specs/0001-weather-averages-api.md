@@ -3,7 +3,7 @@ title: Weather averages API endpoint
 item: Get weather averages for a zip code over the last N days
 scenarios: [SC0050, SC0051, SC0052, SC0053, SC0054, SC0055]
 depends_on: []
-paths:
+allowed_paths:
   - api/src/main/**
   - api/src/test/**
 ---

@@ -3,7 +3,7 @@ title: Weather averages web page
 item: Get weather averages for a zip code over the last N days
 scenarios: [SC0050, SC0051, SC0053, SC0054]
 depends_on: [1]
-paths:
+allowed_paths:
   - ui/src/**
 ---
 
