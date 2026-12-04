@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "packageManager": "npm",
+  "testRunner": "command",
+  "commandRunner": {
+    "command": "npx ng test --watch=false"
+  },
+  "coverageAnalysis": "off",
+  "mutate": [
+    "src/app/**/*.ts",
+    "!src/app/**/*.spec.ts",
+    "!src/app/app.config.ts",
+    "!src/app/app.routes.ts"
+  ],
+  "reporters": ["clear-text", "progress"],
+  "tempDirName": ".stryker-tmp"
+}
