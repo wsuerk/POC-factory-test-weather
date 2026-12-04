@@ -24,7 +24,9 @@
     <module name="OuterTypeFilename"/>
     <module name="OneTopLevelClass"/>
     <module name="TypeName"/>
-    <module name="MethodName"/>
+    <module name="MethodName">
+      <property name="format" value="^(SC\d{4}_[a-z]+_)?[a-z][a-zA-Z0-9]*$"/>
+    </module>
     <module name="ConstantName"/>
     <module name="LocalVariableName"/>
     <module name="MemberName"/>
