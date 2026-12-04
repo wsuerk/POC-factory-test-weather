@@ -3,6 +3,10 @@ title: Averages API for a US zip code
 item: Averages API for a US zip code
 scenarios: [SC0001, SC0002, SC0003, SC0004, SC0005, SC0006, SC0007, SC0008, SC0009, SC0010, SC0011, SC0012, SC0013]
 depends_on: []
+allowed_paths:
+  - api/src/main/java/com/weather/api/averages/**
+  - api/src/main/resources/application.properties
+  - api/src/test/java/com/weather/api/averages/**
 ---
 
 # Averages API for a US zip code
@@ -190,9 +194,10 @@ Each criterion is tested by the scenario it names.
 
 ## Paths the build may change
 
-- `api/src/main/java/com/weather/api/averages/**`: controller, validation, Open-Meteo clients, averaging and response
-  types.
-- `api/src/main/java/com/weather/api/**`: only for the `Clock` bean, if it doesn't sit in the feature package.
+These match the `allowed_paths` in the front matter.
+
+- `api/src/main/java/com/weather/api/averages/**`: controller, validation, Open-Meteo clients, averaging, response
+  types and the `Clock` bean, which sits in a `@Configuration` class in this package.
 - `api/src/main/resources/application.properties`: the two base-URL properties.
 - `api/src/test/java/com/weather/api/averages/**`: tests, including the loopback stub.
 
