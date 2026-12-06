@@ -12,6 +12,12 @@ Live point: Not live yet
 
 Both folders sit at the top of the repo.
 
+## Web page and API
+- The web page gets all its data from the Averages API. It stores no weather data and doesn't call Open-Meteo itself.
+- The web page doesn't check input itself. It relies on the API's errors and shows them next to the matching fields.
+- The web page shows the Open-Meteo CC BY 4.0 credit as the API returns it, always with the results.
+- The web page must work when opened in a browser, including when it and the API are served separately.
+
 ## Data source
 - **Open-Meteo** is the public weather source. The API calls it each time a user asks for averages.
 - It needs no sign-up or API key.
@@ -24,4 +30,5 @@ Both folders sit at the top of the repo.
 
 - Whether to keep fetched results for a short time, to stay within Open-Meteo's usage limits and keep responses fast
 - How a US zip code is turned into a latitude and longitude for Open-Meteo
-- Where and how the CC BY 4.0 credit to Open-Meteo is shown, in the API responses and on the web page
+- Where and how the CC BY 4.0 credit to Open-Meteo is shown in the API responses
+- How the web page reaches the API when they are served separately (for example a dev proxy or allowing cross-origin calls)
