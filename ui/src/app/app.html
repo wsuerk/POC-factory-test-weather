@@ -1,5 +1,94 @@
 <main>
-  <h1>Hello, {{ title() }}</h1>
+  <h1>Weather averages</h1>
   <p>Running averages of weather measurements for a US zip code.</p>
+
+  <form (submit)="onSubmit($event)" novalidate>
+    <div class="field">
+      <label for="zip">Zip code</label>
+      <input id="zip" type="text" data-testid="zip-input" [value]="zip()" (input)="onInput('zip', $event)" />
+      @if (errors().zip; as problem) {
+        <p class="error" data-testid="zip-error">{{ problem }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="days">Days back</label>
+      <input
+        id="days"
+        type="text"
+        inputmode="numeric"
+        data-testid="days-input"
+        [value]="days()"
+        (input)="onInput('days', $event)"
+      />
+      @if (errors().days; as problem) {
+        <p class="error" data-testid="days-error">{{ problem }}</p>
+      }
+    </div>
+
+    <fieldset class="field">
+      <legend>Units</legend>
+      <label>
+        <input
+          type="radio"
+          name="units"
+          value="imperial"
+          data-testid="units-imperial"
+          [checked]="units() === 'imperial'"
+          (change)="units.set('imperial')"
+        />
+        Imperial
+      </label>
+      <label>
+        <input
+          type="radio"
+          name="units"
+          value="metric"
+          data-testid="units-metric"
+          [checked]="units() === 'metric'"
+          (change)="units.set('metric')"
+        />
+        Metric
+      </label>
+      @if (errors().units; as problem) {
+        <p class="error" data-testid="units-error">{{ problem }}</p>
+      }
+    </fieldset>
+
+    @if (errors().form; as problem) {
+      <p class="error" data-testid="form-error">{{ problem }}</p>
+    }
+
+    <button type="submit" data-testid="submit">Get averages</button>
+  </form>
+
+  @if (pageMessage(); as message) {
+    <p class="page-message" role="alert" data-testid="page-message">{{ message }}</p>
+  }
+
+  @if (result(); as data) {
+    <section data-testid="results">
+      <dl>
+        <dt>From</dt>
+        <dd data-testid="start-date">{{ data.startDate }}</dd>
+        <dt>To</dt>
+        <dd data-testid="end-date">{{ data.endDate }}</dd>
+        @for (row of averageRows; track row.key) {
+          <dt>{{ row.label }}</dt>
+          <dd [attr.data-testid]="'average-' + row.key">{{ formatAverage(data.averages[row.key]) }}</dd>
+        }
+      </dl>
+
+      @if (data.messages.length) {
+        <ul data-testid="messages">
+          @for (message of data.messages; track $index) {
+            <li>{{ message }}</li>
+          }
+        </ul>
+      }
+
+      <p class="attribution" data-testid="attribution">{{ data.attribution }}</p>
+    </section>
+  }
 </main>
 <router-outlet />
