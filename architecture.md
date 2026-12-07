@@ -26,6 +26,11 @@ Both folders sit at the top of the repo.
 - It takes a location as latitude and longitude, not a zip code.
 - Free use is non-commercial, at about 10,000 calls a day, and requires credit under CC BY 4.0.
 
+## Local development
+- One command starts the API and the web page together for local work, waits until both are up, prints the address to open, and stops both on Ctrl+C.
+- In development the web page and the API run on separate ports, so the page's calls to `/averages` must be forwarded to the API, for example through an Angular dev proxy.
+- This is a tool for working on the repo, not part of what hobbyists use.
+
 ## Later list
 
 - Whether to keep fetched results for a short time, to stay within Open-Meteo's usage limits and keep responses fast
