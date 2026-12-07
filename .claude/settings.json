@@ -1,24 +1,17 @@
 {
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/.factory-manager/guardrails/guard.sh\" file"
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/.factory-manager/guardrails/guard.sh\" bash"
-          }
-        ]
-      }
-    ]
+  "hooks" : {
+    "PreToolUse" : [ {
+      "matcher" : "Edit|Write|MultiEdit|NotebookEdit",
+      "hooks" : [ {
+        "type" : "command",
+        "command" : "bash \"$CLAUDE_PROJECT_DIR/.factory-manager/guardrails/guard.sh\" file"
+      } ]
+    }, {
+      "matcher" : "Bash",
+      "hooks" : [ {
+        "type" : "command",
+        "command" : "bash \"$CLAUDE_PROJECT_DIR/.factory-manager/guardrails/guard.sh\" bash"
+      } ]
+    } ]
   }
 }

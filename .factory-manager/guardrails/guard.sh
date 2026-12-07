@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Factory Manager guard hook (ADR-0024): judges one Claude Code tool call against the station's access list.
-#   bash guard.sh file|bash   with the hook JSON on stdin: an Edit/Write/NotebookEdit target, or a Bash command
+#   bash guard.sh file|bash   with the hook JSON on stdin: an Edit/Write/NotebookEdit target, or what a Bash command writes
 # Exit 0 allows; exit 2 denies with one line on stderr. Without FM_ACCESS_LIST everything is allowed. The list holds
 # `allow <glob>` and `deny <glob>` lines: the first match wins, no match denies. The repo root is two folders up.
 set -f
@@ -64,36 +64,37 @@ if [[ ${1:-} == file ]]; then
 fi
 [[ ${1:-} == bash ]] || deny "The guard has no mode '${1:-}': use file or bash."
 cmd=$(jstr command) || deny "The hook input names no command."
-words=(); w=; inw=0; q=; cmd+=' '  # words split on whitespace; a quoted string is one word
-for ((i = 0; i < ${#cmd}; i++)); do
-  c=${cmd:i:1}
-  if [[ -n $q ]]; then if [[ $c == "$q" ]]; then q=; else w+=$c; fi
-  elif [[ $c == [\"\'] ]]; then q=$c; inw=1
-  elif [[ $c == [[:space:]] ]]; then ((inw)) && words+=("$w"); w=; inw=0
-  else w+=$c; inw=1; fi
-done
-writes=0; sedlike=0; inplace=0; targets=()
-for ((i = 0; i < ${#words[@]}; i++)); do
-  case ${words[i]} in
-    tee | rm | mv | cp | truncate | touch) writes=1 ;; sed | perl) sedlike=1 ;; -i* | --in-place*) inplace=1 ;;
-    git) case ${words[i + 1]:-} in checkout | restore | rm) writes=1 ;; esac ;;
-  esac
-  [[ ${words[i]} =~ $REDIR ]] || continue
-  writes=1; t=${BASH_REMATCH[1]}; [[ -z $t ]] && t=${words[i + 1]:-}; [[ -n $t ]] && targets+=("$t")
-done
-((writes || (sedlike && inplace))) || exit 0
-# check WORD: deny the command when WORD names the access list or a path the list denies.
+# check WORD: deny the command when WORD, from the segment's folder $b, names the access list or a path it denies.
 check() {
-  local a r; [[ -z $1 || $1 == -* || $1 == /dev/null || $1 =~ $FD ]] && return 0
-  a=$(norm "$1" "$base")
+  local a r; [[ -z $1 || $1 == -* || $1 == /dev/null || $1 =~ $FD ]] && return 0; a=$(norm "$1" "$b")
   [[ $a == "$listp" ]] && deny "This command would change $1: denied by the access list of the $STATION station."
-  r=$(rel "$a") || return 0
-  git -C "$root" check-ignore -q -- "$r" 2>/dev/null && return 0
+  r=$(rel "$a") || return 0; git -C "$root" check-ignore -q -- "$r" 2>/dev/null && return 0
   allowed "$r" || deny "This command would change $r: denied by the access list of the $STATION station."
 }
-for t in "${targets[@]}"; do check "$t"; done
-for w in "${words[@]}"; do
-  a=$(norm "$w" "$base")
-  if [[ -e $a || $a == "$listp" ]] || [[ $w == */* && -d ${a%/*} ]]; then check "$w"; fi
+# segment WORD...: check one segment's redirect targets and its command's write targets; a cd moves $b onwards.
+segment() { local a=() c w t s=0 e=0 dd=0 ip=0 last=
+  while (($#)); do
+    if [[ $1 =~ $REDIR ]]; then t=${BASH_REMATCH[1]}; [[ -z $t ]] && shift && t=${1:-}; check "$t"; else a+=("$1"); fi; shift
+  done
+  set -- "${a[@]}"; c=${1:-}; shift; case $c in
+    cd) if [[ -z ${1:-} || $1 == - ]]; then b=$base; else b=$(norm "$1" "$b"); fi ;;
+    tee | rm | mv | touch | truncate)
+      while (($#)); do { [[ $c == t[or]* && $1 == -[srdt] ]] && shift; } || check "$1"; shift; done ;;
+    cp) for w; do [[ $w == -* ]] || last=$w; done; check "$last" ;;
+    sed | perl) for w; do [[ $w == -i* || $w == --in-place* ]] && ip=1; done
+      ((ip)) && for w; do if [[ $w == -e || $w == --expression ]]; then e=1; elif [[ $w == -* ]]; then :
+        elif ((e || !s)); then s=1; e=0; else check "$w"; fi; done ;;
+    git) case ${1:-} in checkout) for w; do ((dd)) && check "$w"; [[ $w == -- ]] && dd=1; done ;;
+        restore | rm) shift; for w; do check "$w"; done ;; esac ;;
+  esac; return 0
+}
+# Words split on whitespace (a quoted string is one word); && || ; | outside quotes end a segment.
+b=$base; args=(); w=; inw=0; q=; cmd+=' ;'
+for ((i = 0; i < ${#cmd}; i++)); do
+  c=${cmd:i:1}; two=${cmd:i:2}; if [[ -n $q ]]; then if [[ $c == "$q" ]]; then q=; else w+=$c; fi
+  elif [[ $c == [\"\'] ]]; then q=$c; inw=1
+  elif [[ $c == [[:space:]\;\|] || $two == '&&' ]]; then ((inw)) && args+=("$w"); w=; inw=0
+    [[ $c == [[:space:]] ]] || { segment "${args[@]}"; args=(); [[ $two == '&&' || $two == '||' ]] && ((i++)); }
+  else w+=$c; inw=1; fi
 done
 exit 0
