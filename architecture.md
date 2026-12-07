@@ -28,6 +28,7 @@ Both folders sit at the top of the repo.
 
 ## Local development
 - One command starts the API and the web page together for local work, waits until both are up, prints the address to open, and stops both on Ctrl+C.
+- The command is a shell script for a Unix shell: Git Bash on Windows, and also macOS and Linux. There is no PowerShell version.
 - In development the web page and the API run on separate ports, so the page's calls to `/averages` must be forwarded to the API, for example through an Angular dev proxy.
 - This is a tool for working on the repo, not part of what hobbyists use.
 
