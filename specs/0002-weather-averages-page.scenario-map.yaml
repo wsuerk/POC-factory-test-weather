@@ -1,0 +1,40 @@
+SC0006:
+  - ui: averages page › form › shows labelled zip and days text fields
+  - ui: averages page › form › shows imperial and metric radios with imperial checked at first
+  - ui: averages page › form › shows a Get averages submit button inside the form
+  - ui: averages page › request › sends one GET /averages with the zip, days and imperial units by default
+  - ui: averages page › request › sends values without trimming or converting them
+  - ui: averages page › results › shows the period dates and imperial averages for a valid zip and 7 days
+  - ui: averages page › results › places the dates, averages and credit inside the results block
+  - ui: averages page › results › labels each average with its measurement name
+  - ui: averages page › results › shows the Open-Meteo CC BY 4.0 credit exactly as the API gives it
+  - ui: averages page › results › takes the credit text, link and licence from the response
+  - ui: averages page › results › shows whole numbers with fixed decimals
+  - ui: averages page › results › rounds values to one decimal, or two for rainfall
+  - ui: averages page › results › uses the units in the response rather than the chosen radio
+  - ui: averages page › incomplete data › shows no missing-data list when nothing is missing
+  - ui: averages page › fields keep their values › keeps imperial checked after a successful imperial answer
+SC0007:
+  - ui: averages page › form › shows imperial and metric radios with imperial checked at first
+  - ui: averages page › request › sends metric units once Metric is chosen
+  - ui: averages page › results › shows metric averages with °C, mm and km/h and the credit
+  - ui: averages page › results › shows an unavailable measurement as Unavailable instead of a number
+  - ui: averages page › results › shows Unavailable whatever value comes with an unavailable measurement
+  - ui: averages page › results › shows units exactly as the response names them
+  - ui: averages page › incomplete data › lists each missing-data note inside the results, in order
+  - ui: averages page › fields keep their values › after a successful answer
+SC0008:
+  - ui: averages page › form › does no input checking of its own
+  - ui: averages page › request › sends an invalid zip and out-of-range days exactly as typed
+  - ui: averages page › request › sends empty fields to the API rather than stopping the submit
+  - ui: averages page › errors › shows each rejected field problem next to its field
+  - ui: averages page › errors › places each field error after its field
+  - ui: averages page › errors › shows a units problem next to the units radios
+  - ui: averages page › errors › shows no averages and no page error when the input is rejected
+  - ui: averages page › fields keep their values › after a rejected answer
+SC0009:
+  - ui: averages page › errors › says no weather data is available and shows no averages
+  - ui: averages page › errors › shows the API message for no data rather than a fixed text
+SC0010:
+  - ui: averages page › errors › says weather data can't be fetched right now and shows no averages
+  - ui: averages page › errors › shows the API message for a service outage rather than a fixed text
