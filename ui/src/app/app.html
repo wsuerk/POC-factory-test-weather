@@ -1,4 +1,87 @@
 <main>
   <h1>{{ title() }}</h1>
   <p>Running averages of weather readings for a US zip code.</p>
+
+  <form novalidate (submit)="submit($event)">
+    <div class="field">
+      <label for="zip">Zip code</label>
+      <input id="zip" type="text" data-testid="zip-input" (input)="onText('zip', $event)" />
+      @if (fieldErrors().zip; as message) {
+        <p class="error" data-testid="zip-error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="days">Days</label>
+      <input id="days" type="text" inputmode="numeric" data-testid="days-input" (input)="onText('days', $event)" />
+      @if (fieldErrors().days; as message) {
+        <p class="error" data-testid="days-error">{{ message }}</p>
+      }
+    </div>
+
+    <fieldset class="field">
+      <legend>Units</legend>
+      <input
+        id="units-imperial"
+        type="radio"
+        name="units"
+        value="imperial"
+        data-testid="units-imperial"
+        checked
+        (change)="onUnits('imperial')"
+      />
+      <label for="units-imperial">Imperial</label>
+      <input
+        id="units-metric"
+        type="radio"
+        name="units"
+        value="metric"
+        data-testid="units-metric"
+        (change)="onUnits('metric')"
+      />
+      <label for="units-metric">Metric</label>
+      @if (fieldErrors().units; as message) {
+        <p class="error" data-testid="units-error">{{ message }}</p>
+      }
+    </fieldset>
+
+    <button type="submit" data-testid="submit" [disabled]="pending()">Get averages</button>
+  </form>
+
+  @if (pending()) {
+    <p data-testid="fetching">Fetching averages…</p>
+  }
+
+  @if (pageError(); as message) {
+    <p class="error" role="alert" data-testid="page-error">{{ message }}</p>
+  }
+
+  @if (result(); as r) {
+    <section data-testid="results">
+      <p>
+        From <span data-testid="start-date">{{ r.startDate }}</span> to
+        <span data-testid="end-date">{{ r.endDate }}</span>
+      </p>
+      <dl>
+        <dt>Temperature</dt>
+        <dd data-testid="temperature">{{ formatted(r.averages.temperature, 1) }}</dd>
+        <dt>Rainfall</dt>
+        <dd data-testid="rainfall">{{ formatted(r.averages.rainfall, 2) }}</dd>
+        <dt>Wind</dt>
+        <dd data-testid="wind">{{ formatted(r.averages.wind, 1) }}</dd>
+        <dt>Humidity</dt>
+        <dd data-testid="humidity">{{ formatted(r.averages.humidity, 1) }}</dd>
+      </dl>
+      @if (r.missingData.length > 0) {
+        <ul data-testid="missing-data">
+          @for (note of r.missingData; track $index) {
+            <li>{{ note }}</li>
+          }
+        </ul>
+      }
+      <p data-testid="attribution">
+        <a [href]="r.attribution.url">{{ r.attribution.text }}</a> {{ r.attribution.licence }}
+      </p>
+    </section>
+  }
 </main>
