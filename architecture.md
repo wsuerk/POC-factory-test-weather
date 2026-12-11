@@ -18,6 +18,9 @@ Both folders sit at the top of the repo.
 - The web page calls the API at the relative path `/averages`.
 - The web page doesn't check input itself. It relies on the API's errors and shows them next to the matching fields.
 - The web page shows the Open-Meteo CC BY 4.0 credit as the API returns it, always with the results.
+- The web page's unit labels follow the units the API returns; it doesn't convert or relabel values itself.
+- The web page gives up waiting for the API after about 20 seconds (longer than the API's own 10-second wait for Open-Meteo). If it gets no answer in that time, or can't reach the API at all, it shows a plain 'the averages service can't be reached right now' message.
+- The web page only ever shows the answer to the latest request: earlier results and errors are cleared when a new request starts.
 - The web page must work when opened in a browser, including when it and the API are served separately.
 
 ## Data source
