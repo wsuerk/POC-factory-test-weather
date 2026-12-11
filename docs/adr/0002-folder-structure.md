@@ -28,7 +28,6 @@ Both parts sit at the top of the repo:
   - `ui/angular.json`, `ui/package-lock.json`: build files (zone `build-and-ci`).
   - Tool configs (`tsconfig*.json`, `jest.config.cjs`, `eslint.config.js`, `.dependency-cruiser.cjs`,
     `stryker.config.json`, `stryker-run.mjs`) sit in `ui/` (zone `operations`).
-- `run-local.sh`: the local run script, at the top of the repo (zone `operations`).
 - `docs/adr/`: decisions (zone `decisions`); `specs/`: specs (zone `specs`); other `docs/` and `README.md`: zone
   `docs`.
 - `.factory-manager/` and `.claude/`: the factory itself (zone `factory`).
