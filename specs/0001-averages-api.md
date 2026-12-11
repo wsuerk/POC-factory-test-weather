@@ -2,6 +2,7 @@
 title: Averages API
 scenarios: [SC0001, SC0002, SC0003, SC0004, SC0005]
 depends_on: []
+allowed_paths: ['api/src/main/**', 'api/src/test/**']
 ---
 
 # 0001. Averages API
