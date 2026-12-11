@@ -196,7 +196,7 @@ maintenance-station:
   attempts: 1
 
 settings:
-  scenario-approval: manual
+  scenario-approval: automatic
   merge-type.feature-branch-gate: squash
   merge-type.main-branch-gate: squash
   foreman.loop-limit: 3
