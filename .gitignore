@@ -1,0 +1,20 @@
+# Files git should not track. Setup adds each stack's build output.
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# api/ (Java, Maven): build output, surefire JUnit reports, architecture reports and PIT mutation reports
+api/target/
+build/
+
+# ui/ (Angular, npm): dependencies, build output, coverage, JUnit and Stryker mutation reports
+node_modules/
+dist/
+coverage/
+ui/.angular/
+ui/out-tsc/
+ui/reports/
+ui/.stryker-tmp/
+ui/stryker.log
