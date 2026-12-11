@@ -28,6 +28,12 @@ Both folders sit at the top of the repo.
 - It takes a location as latitude and longitude, not a zip code.
 - Free use is non-commercial, at about 10,000 calls a day, and requires credit under CC BY 4.0.
 
+## Averages API constraints
+- **Zip code to location:** the API turns a US zip code into a latitude and longitude using a bundled public table of US zip code centre points (for example the Census ZCTA list), shipped with the API. This needs no extra network call or key. A zip code that isn't in the table is an invalid-input error on the zip field.
+- **No caching:** fetched results are not kept, not even for a short time. Every request calls Open-Meteo fresh. Caching may be added later if Open-Meteo's usage limits become a problem.
+- **Timeout:** the API waits about 10 seconds for Open-Meteo. If it can't be reached or hasn't answered in that time, the API returns the 'weather data can't be fetched right now' error.
+- **Credit:** every successful response carries an attribution field with the Open-Meteo CC BY 4.0 credit text and a link to Open-Meteo.
+
 ## Local development
 - One command, `./run-local.sh` at the top of the repo, starts the API and the web page together for local work. The README has a line explaining what it does and how to run it.
 - The script runs in a Unix shell: Git Bash on Windows first, and also macOS and Linux. There is no PowerShell version.
@@ -42,7 +48,4 @@ Both folders sit at the top of the repo.
 
 ## Later list
 
-- Whether to keep fetched results for a short time, to stay within Open-Meteo's usage limits and keep responses fast
-- How a US zip code is turned into a latitude and longitude for Open-Meteo
-- Where and how the CC BY 4.0 credit to Open-Meteo is shown in the API responses
 - How the web page reaches the API when they are served separately outside local development (for example a reverse proxy or allowing cross-origin calls); in development this is the Angular dev proxy
