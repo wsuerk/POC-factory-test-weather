@@ -1,0 +1,6 @@
+# Maven build output, including surefire, architecture and PIT reports
+target/
+# Editors
+.idea/
+.vscode/
+*.iml
