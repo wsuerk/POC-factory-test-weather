@@ -1,0 +1,33 @@
+SC0001:
+  - api: dev.weather.api.averages.AveragesControllerTest#returnsImperialAveragesForTheSevenDaysEndingYesterday
+  - api: dev.weather.api.averages.AveragesControllerTest#asksOpenMeteoOnceForImperialDailyReadingsAtTheZipCentre
+  - api: dev.weather.api.averages.AveragesControllerTest#treatsExplicitImperialUnitsLikeTheDefault
+  - api: dev.weather.api.averages.AveragesControllerTest#coversJustYesterdayForOneDay
+  - api: dev.weather.api.averages.AveragesControllerTest#acceptsZipsFromPuertoRicoAndAmericanSamoa
+  - api: dev.weather.api.averages.AveragesControllerTest#fetchesFreshReadingsOnEveryRequest
+  - api: dev.weather.api.averages.AveragesPeriodTest#takesTodayFromThePagoPagoCalendar
+SC0002:
+  - api: dev.weather.api.averages.AveragesControllerTest#returnsMetricAveragesForThirtyDays
+  - api: dev.weather.api.averages.AveragesControllerTest#asksOpenMeteoForMetricReadingsOverThirtyDays
+  - api: dev.weather.api.averages.AveragesControllerTest#fetchesFreshReadingsOnEveryRequest
+SC0003:
+  - api: dev.weather.api.averages.AveragesValidationTest#rejectsAnUnknownZipTooManyDaysAndKelvinUnitsInOneError
+  - api: dev.weather.api.averages.AveragesValidationTest#rejectsZipsThatAreNotKnownUsZipCodes
+  - api: dev.weather.api.averages.AveragesValidationTest#rejectsDayCountsThatAreNotWholeNumbersFromOneToThirty
+  - api: dev.weather.api.averages.AveragesValidationTest#rejectsUnitsOtherThanImperialOrMetric
+  - api: dev.weather.api.averages.AveragesValidationTest#namesOnlyTheInvalidFieldsWhenSomeInputsAreValid
+  - api: dev.weather.api.averages.AveragesValidationTest#rejectsMissingZipAndDayCountTogether
+SC0004:
+  - api: dev.weather.api.averages.AveragesMissingDataTest#averagesEachMeasurementOverTheDaysThatHaveReadings
+  - api: dev.weather.api.averages.AveragesMissingDataTest#reportsMeasurementWithNoReadingsAsUnavailable
+  - api: dev.weather.api.averages.AveragesMissingDataTest#listsEachMissingDayAndMeasurementInPlainWords
+  - api: dev.weather.api.averages.AveragesMissingDataTest#listsOnlyTheMeasurementsThatHaveGaps
+  - api: dev.weather.api.averages.AveragesMissingDataTest#reportsNoDataWhenNoMeasurementHasAnyReading
+  - api: dev.weather.api.averages.AveragesMissingDataTest#reportsNoDataWhenReadingsFallOnlyOutsideThePeriod
+  - api: dev.weather.api.averages.AveragesMissingDataTest#reportsNoDataWhenTheSourceSendsNoDailyReadings
+SC0005:
+  - api: dev.weather.api.averages.AveragesSourceUnavailableTest#returnsSourceUnavailableWhenTheSourceDoesNotAnswerInTime
+  - api: dev.weather.api.averages.AveragesSourceUnavailableTest#returnsSourceUnavailableWhenTheSourceAnswersWithServerError
+  - api: dev.weather.api.averages.AveragesSourceUnavailableTest#returnsSourceUnavailableWhenTheSourceRejectsTheRequest
+  - api: dev.weather.api.averages.AveragesSourceUnavailableTest#returnsSourceUnavailableWhenTheSourceSendsSomethingOtherThanJson
+  - api: dev.weather.api.averages.AveragesUnreachableSourceTest#returnsSourceUnavailableWhenTheSourceCannotBeReached
