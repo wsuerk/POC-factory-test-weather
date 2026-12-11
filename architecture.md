@@ -38,17 +38,20 @@ Both folders sit at the top of the repo.
 - **Credit:** every successful response carries an attribution field with the Open-Meteo CC BY 4.0 credit text and a link to Open-Meteo.
 
 ## Local development
-- One command, `./run-local.sh` at the top of the repo, starts the API and the web page together for local work. The README has a line explaining what it does and how to run it.
+- One command, `./run-local.sh` at the top of the repo, starts the API and the web page together for local work. The README has a short section that names the script, says it starts the API and the web page, shows how to run it, and gives the Java and Node versions the project builds with.
 - The script runs in a Unix shell: Git Bash on Windows first, and also macOS and Linux. There is no PowerShell version.
-- Before starting anything, the script checks that Java and npm are on the PATH and that ports 8080 and 4200 are free. If a tool is missing or a port is taken, it says which one and stops without starting anything.
+- The API runs locally with the data and settings it uses by default. No API keys or extra setup are needed.
+- Before starting anything, the script checks that Java and npm are on the PATH, that ports 8080 and 4200 are free, and that any setting the API turns out to need is present. If something is missing or a port is taken, it says which one and stops without starting anything.
 - The API runs on port 8080 and the web page (`ng serve`) on port 4200. The address to open is the page on port 4200. The ports are fixed, not configurable.
 - On the first run, when `ui/node_modules` is missing, the script runs `npm install` in `ui/` before starting the page. When it is already there, this step is skipped.
 - The script waits up to 3 minutes for both parts to come up, showing a "still starting" note, then prints the address to open. If they aren't both up in time, it stops both, says which part didn't come up, and exits with an error.
 - If one part fails to start, the script stops the other, shows the failing part's output, and exits with an error.
-- Ctrl+C stops both parts. In every case where the script exits, nothing it started is left running in the background.
+- While the script runs, the output of the API and the web page goes straight to the terminal as each produces it, with no labels or filtering.
+- Ctrl+C stops both parts. In every case where the script exits, nothing it started is left running in the background and ports 8080 and 4200 are free.
 - In development the web page and the API run on separate ports. An Angular dev proxy config kept in `ui/`, used by `ng serve`, forwards `/averages` to the API on port 8080, so the page's calls reach the API with no setup by the developer.
 - This is a tool for working on the repo, not part of what hobbyists use.
 
 ## Later list
 
 - How the web page reaches the API when they are served separately outside local development (for example a reverse proxy or allowing cross-origin calls); in development this is the Angular dev proxy
+- Tidying the local run script's output: labelling each line by part, filtering, or hiding the noise until something goes wrong
