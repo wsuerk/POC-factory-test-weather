@@ -1,7 +1,7 @@
 # Weather — Design
 
 ## Features
-- [Idea] Averages API: an API for weather hobbyists (and the Weather web page) that returns running averages of weather measurements for a US zip code. No weather data is stored: readings are fetched fresh from Open-Meteo each time someone asks.
+- [Built] Averages API: an API for weather hobbyists (and the Weather web page) that returns running averages of weather measurements for a US zip code. No weather data is stored: readings are fetched fresh from Open-Meteo each time someone asks.
   - **Asking for averages:** a caller asks at the path `/averages`, giving a US zip code, a number of days back from today (a whole number from 1 to 30) and optionally a units choice: imperial (the default) or metric.
   - **Period and location:** the API uses the requested number of full days ending yesterday; today is never included. The location used is the centre point of the zip code, looked up in a bundled public table of US zip code centre points (for example the Census ZCTA list). A zip code that isn't in the table is rejected as invalid.
   - **Results:** a successful response shows the period's start and end dates and the number of days asked for, and one average each for temperature, rainfall, wind and humidity over the whole period. Each average has its unit and the number of days it is based on.
