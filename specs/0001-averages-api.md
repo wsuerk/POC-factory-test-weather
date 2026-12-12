@@ -1,8 +1,14 @@
 ---
+spec: 0001
+item: 482
 title: Averages API
-item: Averages API
 part: api
 scenarios: [SC0001, SC0002, SC0003, SC0004, SC0005]
+allowed_paths:
+  - 'api/src/main/java/dev/weather/averages/**'
+  - 'api/src/main/resources/application.properties'
+  - 'api/src/main/resources/averages/**'
+  - 'api/src/test/java/dev/weather/averages/**'
 ---
 
 # Averages API
