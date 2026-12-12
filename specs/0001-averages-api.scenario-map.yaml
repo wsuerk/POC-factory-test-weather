@@ -1,0 +1,25 @@
+SC0001:
+  - api: dev.weather.averages.AveragesApiIT#returnsImperialAveragesForSevenDaysEndingYesterdayByDefault
+  - api: dev.weather.averages.AveragesApiIT#asksOpenMeteoForImperialUnitsInTheLocationsTimeZone
+  - api: dev.weather.averages.AveragesApiIT#averagesOnlyTheDaysInThePeriod
+  - api: dev.weather.averages.AveragesApiIT#endsThePeriodOnYesterdayInTheZipCodesTimeZoneNotUtc
+SC0002:
+  - api: dev.weather.averages.AveragesApiIT#returnsMetricAveragesForThirtyDaysEndingYesterday
+  - api: dev.weather.averages.AveragesApiIT#asksOpenMeteoForMetricUnits
+  - api: dev.weather.averages.AveragesApiIT#acceptsUnitsInAnyCase
+SC0003:
+  - api: dev.weather.averages.AveragesApiIT#reportsEveryInvalidFieldInOneError
+  - api: dev.weather.averages.AveragesApiIT#rejectsAZipCodeThatIsNotFiveDigits
+  - api: dev.weather.averages.AveragesApiIT#rejectsAZipCodeThatIsNotInTheTable
+  - api: dev.weather.averages.AveragesApiIT#rejectsAMissingDaysValue
+  - api: dev.weather.averages.AveragesApiIT#rejectsDaysThatAreNotAWholeNumberFromOneToThirty
+  - api: dev.weather.averages.AveragesApiIT#rejectsUnitsOtherThanImperialOrMetric
+  - api: dev.weather.averages.AveragesApiIT#acceptsAZipCodeWithSpacesAroundIt
+  - api: dev.weather.averages.AveragesApiIT#acceptsAZipPlusFourCode
+  - api: dev.weather.averages.AveragesApiIT#acceptsOneAndThirtyDays
+SC0004:
+  - api: dev.weather.averages.AveragesApiIT#reportsNoWeatherDataWhenNoMeasurementHasAnyReading
+  - api: dev.weather.averages.AveragesApiIT#reportsMeasurementsWithoutReadingsAsUnavailableWhenAnotherHasReadings
+SC0005:
+  - api: dev.weather.averages.AveragesApiIT#reportsTheWeatherSourceUnavailableWhenItDoesNotAnswerInTime
+  - api: dev.weather.averages.AveragesSourceUnreachableIT#reportsTheWeatherSourceUnavailableWhenItCannotBeReached
