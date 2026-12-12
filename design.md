@@ -1,7 +1,7 @@
 # Weather — Design
 
 ## Features
-- [Idea] Averages API: an API for weather hobbyists (and the Weather web page) that returns running averages of weather measurements for a US zip code. No weather data is stored: readings are fetched fresh from Open-Meteo each time someone asks. Open-Meteo needs no sign-up or key.
+- [Built] Averages API: an API for weather hobbyists (and the Weather web page) that returns running averages of weather measurements for a US zip code. No weather data is stored: readings are fetched fresh from Open-Meteo each time someone asks. Open-Meteo needs no sign-up or key.
   - **Asking for averages:** a caller asks at the path `/averages`, giving:
     - **zip:** a US zip code. Spaces around it are ignored, and a ZIP+4 (for example 12345-6789) uses its first 5 digits. Anything else, including numbers missing a leading zero (for example 2134 for 02134), is invalid, with the message 'Zip code must be a 5-digit US zip code.' A zip code that isn't in the bundled zip code table is also invalid.
     - **days:** required, a whole number from 1 to 30, counted back from today. There is no default; leaving it out is an invalid-days error.
@@ -19,7 +19,7 @@
   - **No data for the location:** when Open-Meteo returns no readings at all, for any measurement on any day in the period, the API says so with a separate plain message: 'No weather data is available for this location.' This is not an input error, and no averages are returned. If at least one measurement has a reading, the API gives a normal response instead, with the measurements that have no readings marked unavailable.
   - **Weather source unavailable:** when Open-Meteo can't be reached, or doesn't answer within about 10 seconds, the API returns a clear error saying weather data can't be fetched right now. No averages are returned.
   - **No caching:** in the first version fetched results are not kept. Caching can be added later if Open-Meteo's usage limits become a problem.
-- [Idea] Weather averages web page: a simple page for weather hobbyists who want running averages of weather measurements for a US place without calling the Weather API themselves. It stores no weather data and gets everything from the Averages API at the relative path `/averages`; it never calls Open-Meteo itself. It depends on the Averages API.
+- [Planned #483] Weather averages web page: a simple page for weather hobbyists who want running averages of weather measurements for a US place without calling the Weather API themselves. It stores no weather data and gets everything from the Averages API at the relative path `/averages`; it never calls Open-Meteo itself. It depends on the Averages API.
   - **Input:** the user types in a US zip code and a number of days back from today (a whole number from 1 to 30, typed in), chooses imperial or metric units (imperial is selected at first), then submits.
   - **Fields kept:** after every submit, whether it works or fails, all three fields stay as the user entered them, so they can change one and submit again.
   - **Waiting:** while the page waits for the answer, it shows a 'Fetching averages…' note and the submit button is turned off. When the answer arrives, or the wait fails, the note goes away and the submit button works again.
