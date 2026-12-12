@@ -93,19 +93,19 @@ class AveragesApiIT {
                 .andExpect(jsonPath("$.endDate").value(NEW_YORK_YESTERDAY.toString()))
                 .andExpect(jsonPath("$.days").value(7))
                 .andExpect(jsonPath("$.units").value("imperial"))
-                .andExpect(jsonPath("$.averages.temperature.value").value(closeTo(mean(start, Reading::temperature), PRECISION)))
+                .andExpect(jsonPath("$.averages.temperature.value").value(closeTo(mean(start, Reading::temperature), PRECISION), Double.class))
                 .andExpect(jsonPath("$.averages.temperature.unit").value("°F"))
                 .andExpect(jsonPath("$.averages.temperature.days").value(7))
                 .andExpect(jsonPath("$.averages.temperature.available").value(true))
-                .andExpect(jsonPath("$.averages.rainfall.value").value(closeTo(mean(start, Reading::rainfall), PRECISION)))
+                .andExpect(jsonPath("$.averages.rainfall.value").value(closeTo(mean(start, Reading::rainfall), PRECISION), Double.class))
                 .andExpect(jsonPath("$.averages.rainfall.unit").value("in"))
                 .andExpect(jsonPath("$.averages.rainfall.days").value(7))
                 .andExpect(jsonPath("$.averages.rainfall.available").value(true))
-                .andExpect(jsonPath("$.averages.wind.value").value(closeTo(mean(start, Reading::wind), PRECISION)))
+                .andExpect(jsonPath("$.averages.wind.value").value(closeTo(mean(start, Reading::wind), PRECISION), Double.class))
                 .andExpect(jsonPath("$.averages.wind.unit").value("mph"))
                 .andExpect(jsonPath("$.averages.wind.days").value(7))
                 .andExpect(jsonPath("$.averages.wind.available").value(true))
-                .andExpect(jsonPath("$.averages.humidity.value").value(closeTo(mean(start, Reading::humidity), PRECISION)))
+                .andExpect(jsonPath("$.averages.humidity.value").value(closeTo(mean(start, Reading::humidity), PRECISION), Double.class))
                 .andExpect(jsonPath("$.averages.humidity.unit").value("%"))
                 .andExpect(jsonPath("$.averages.humidity.days").value(7))
                 .andExpect(jsonPath("$.averages.humidity.available").value(true))
@@ -144,10 +144,10 @@ class AveragesApiIT {
 
         mockMvc.perform(get("/averages").param("zip", "10001").param("days", "7"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.averages.temperature.value").value(closeTo(mean(start, Reading::temperature), PRECISION)))
-                .andExpect(jsonPath("$.averages.rainfall.value").value(closeTo(mean(start, Reading::rainfall), PRECISION)))
-                .andExpect(jsonPath("$.averages.wind.value").value(closeTo(mean(start, Reading::wind), PRECISION)))
-                .andExpect(jsonPath("$.averages.humidity.value").value(closeTo(mean(start, Reading::humidity), PRECISION)));
+                .andExpect(jsonPath("$.averages.temperature.value").value(closeTo(mean(start, Reading::temperature), PRECISION), Double.class))
+                .andExpect(jsonPath("$.averages.rainfall.value").value(closeTo(mean(start, Reading::rainfall), PRECISION), Double.class))
+                .andExpect(jsonPath("$.averages.wind.value").value(closeTo(mean(start, Reading::wind), PRECISION), Double.class))
+                .andExpect(jsonPath("$.averages.humidity.value").value(closeTo(mean(start, Reading::humidity), PRECISION), Double.class));
     }
 
     @Test
@@ -159,7 +159,7 @@ class AveragesApiIT {
                 .andExpect(jsonPath("$.endDate").value("2026-12-10"))
                 .andExpect(jsonPath("$.averages.temperature.value").value(
                         closeTo(DailyReadings.generatedMean(LocalDate.parse("2026-12-04"), LocalDate.parse("2026-12-10"),
-                                Reading::temperature), PRECISION)));
+                                Reading::temperature), PRECISION), Double.class));
     }
 
     @Test
@@ -172,19 +172,19 @@ class AveragesApiIT {
                 .andExpect(jsonPath("$.endDate").value(NEW_YORK_YESTERDAY.toString()))
                 .andExpect(jsonPath("$.days").value(30))
                 .andExpect(jsonPath("$.units").value("metric"))
-                .andExpect(jsonPath("$.averages.temperature.value").value(closeTo(mean(start, Reading::temperature), PRECISION)))
+                .andExpect(jsonPath("$.averages.temperature.value").value(closeTo(mean(start, Reading::temperature), PRECISION), Double.class))
                 .andExpect(jsonPath("$.averages.temperature.unit").value("°C"))
                 .andExpect(jsonPath("$.averages.temperature.days").value(30))
                 .andExpect(jsonPath("$.averages.temperature.available").value(true))
-                .andExpect(jsonPath("$.averages.rainfall.value").value(closeTo(mean(start, Reading::rainfall), PRECISION)))
+                .andExpect(jsonPath("$.averages.rainfall.value").value(closeTo(mean(start, Reading::rainfall), PRECISION), Double.class))
                 .andExpect(jsonPath("$.averages.rainfall.unit").value("mm"))
                 .andExpect(jsonPath("$.averages.rainfall.days").value(30))
                 .andExpect(jsonPath("$.averages.rainfall.available").value(true))
-                .andExpect(jsonPath("$.averages.wind.value").value(closeTo(mean(start, Reading::wind), PRECISION)))
+                .andExpect(jsonPath("$.averages.wind.value").value(closeTo(mean(start, Reading::wind), PRECISION), Double.class))
                 .andExpect(jsonPath("$.averages.wind.unit").value("km/h"))
                 .andExpect(jsonPath("$.averages.wind.days").value(30))
                 .andExpect(jsonPath("$.averages.wind.available").value(true))
-                .andExpect(jsonPath("$.averages.humidity.value").value(closeTo(mean(start, Reading::humidity), PRECISION)))
+                .andExpect(jsonPath("$.averages.humidity.value").value(closeTo(mean(start, Reading::humidity), PRECISION), Double.class))
                 .andExpect(jsonPath("$.averages.humidity.unit").value("%"))
                 .andExpect(jsonPath("$.averages.humidity.days").value(30))
                 .andExpect(jsonPath("$.averages.humidity.available").value(true))
@@ -328,7 +328,7 @@ class AveragesApiIT {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.averages.temperature.available").value(true))
                 .andExpect(jsonPath("$.averages.temperature.days").value(7))
-                .andExpect(jsonPath("$.averages.temperature.value").value(closeTo(mean(start, Reading::temperature), PRECISION)))
+                .andExpect(jsonPath("$.averages.temperature.value").value(closeTo(mean(start, Reading::temperature), PRECISION), Double.class))
                 .andExpect(jsonPath("$.averages.rainfall.available").value(false))
                 .andExpect(jsonPath("$.averages.rainfall.value").value(nullValue()))
                 .andExpect(jsonPath("$.averages.rainfall.days").value(0))
