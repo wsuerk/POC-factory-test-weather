@@ -1,0 +1,6 @@
+<label for="name">Name</label>
+<input id="name" #name type="text" />
+<button type="button" (click)="greet(name.value)">Greet</button>
+@if (message(); as text) {
+  <p data-testid="greeting">{{ text }}</p>
+}
