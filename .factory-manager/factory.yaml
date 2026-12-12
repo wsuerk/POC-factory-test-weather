@@ -110,7 +110,7 @@ stations:
     kind: agent
     phase: review
     role: reviewer
-    attempts: 1
+    attempts: 3
     fence:
       { specs: read, api-scenario-tests: read, ui-scenario-tests: read, api-unit-tests: read, ui-unit-tests: read, api-architecture-rules: read, ui-architecture-rules: read, api-source: read, ui-source: read, decisions: read, build-and-ci: read, api-dependencies: read, ui-dependencies: read, docs: read, operations: read }
     on_fail: implementer
