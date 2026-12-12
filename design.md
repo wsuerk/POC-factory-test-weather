@@ -1,7 +1,7 @@
 # Weather — Design
 
 ## Features
-- [Built] Averages API: an API for weather hobbyists (and the Weather web page) that returns running averages of weather measurements for a US zip code. No weather data is stored: readings are fetched fresh from Open-Meteo each time someone asks. Open-Meteo needs no sign-up or key.
+- [Idea] Averages API: an API for weather hobbyists (and the Weather web page) that returns running averages of weather measurements for a US zip code. No weather data is stored: readings are fetched fresh from Open-Meteo each time someone asks. Open-Meteo needs no sign-up or key.
   - **Asking for averages:** a caller asks at the path `/averages`, giving:
     - **zip:** a US zip code. Spaces around it are ignored, and a ZIP+4 (for example 12345-6789) uses its first 5 digits. Anything else, including numbers missing a leading zero (for example 2134 for 02134), is invalid, with the message 'Zip code must be a 5-digit US zip code.' A zip code that isn't in the bundled zip code table is also invalid.
     - **days:** required, a whole number from 1 to 30, counted back from today. There is no default; leaving it out is an invalid-days error.
