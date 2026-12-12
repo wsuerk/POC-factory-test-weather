@@ -19,20 +19,21 @@
   - **No data for the location:** when Open-Meteo returns no readings at all, for any measurement on any day in the period, the API says so with a separate plain message: 'No weather data is available for this location.' This is not an input error, and no averages are returned. If at least one measurement has a reading, the API gives a normal response instead, with the measurements that have no readings marked unavailable.
   - **Weather source unavailable:** when Open-Meteo can't be reached, or doesn't answer within about 10 seconds, the API returns a clear error saying weather data can't be fetched right now. No averages are returned.
   - **No caching:** in the first version fetched results are not kept. Caching can be added later if Open-Meteo's usage limits become a problem.
-- [Idea] Weather averages web page: a simple page for weather hobbyists who want running averages of weather measurements for a US place without calling the Weather API themselves. It stores no weather data and gets everything from the Averages API (`/averages`).
-  - **Input:** the user types in a US zip code, a number of days back from today (any whole number from 1 to 30, typed in), and chooses imperial or metric units (imperial is selected at first), then submits.
+- [Idea] Weather averages web page: a simple page for weather hobbyists who want running averages of weather measurements for a US place without calling the Weather API themselves. It stores no weather data and gets everything from the Averages API at the relative path `/averages`; it never calls Open-Meteo itself. It depends on the Averages API.
+  - **Input:** the user types in a US zip code and a number of days back from today (a whole number from 1 to 30, typed in), chooses imperial or metric units (imperial is selected at first), then submits.
   - **Fields kept:** after every submit, whether it works or fails, all three fields stay as the user entered them, so they can change one and submit again.
-  - **Waiting:** while the page waits for the answer, which can take up to about 10 seconds, it shows a 'Fetching averages…' note and the submit button is turned off. When the answer arrives, or the wait fails, the note goes away and the submit button works again.
+  - **Waiting:** while the page waits for the answer, it shows a 'Fetching averages…' note and the submit button is turned off. When the answer arrives, or the wait fails, the note goes away and the submit button works again.
   - **Only the latest answer:** when the user submits again, any earlier results or error messages are cleared as soon as the new request starts, so the page only ever shows the answer to the latest request.
   - **Results:** after a successful request the page shows:
     - the period's start and end dates;
-    - the averages for temperature, rainfall, wind and humidity, each labelled with its unit in the chosen system. Imperial: temperature °F, rainfall in, wind mph, humidity %. Metric: temperature °C, rainfall mm, wind km/h, humidity %. The labels follow the units the API returns;
+    - the averages for temperature, rainfall, wind and humidity, each labelled with the unit the API returns. Imperial: temperature °F, rainfall in, wind mph, humidity %. Metric: temperature °C, rainfall mm, wind km/h, humidity %;
     - temperature, wind and humidity with one decimal place, and rainfall with two (daily rainfall in inches is often small);
     - the Open-Meteo CC BY 4.0 credit exactly as the API returns it, always shown with the results.
-  - **Incomplete data:** when the API reports missing days or missing readings, the page shows the API's plain-words message next to the results. A measurement the API reports as unavailable is shown as unavailable, not as a number.
+  - **Incomplete data:** when the API reports missing days or missing readings, the page shows the API's plain-words message next to the results. A measurement the API reports as unavailable keeps its label and shows the words 'Not available' where the number would be, with no unit.
   - **Rejected input:** the page doesn't check the input itself; the Averages API decides whether the zip code, day count and units are valid. When the API rejects one or more of them, the page shows each problem in plain words next to the matching field, and no averages.
-  - **No data:** when the API says no weather data is available for the location, the page says so clearly and shows no averages.
-  - **Service down:** when the API says weather data can't be fetched right now, the page shows that clear message and no averages.
-  - **Averages service can't be reached:** when the page can't reach the Averages API at all (for example it is offline or the connection drops), or gets no answer after about 20 seconds, it shows a plain message such as 'The averages service can't be reached right now. Please try again in a few minutes.' and no averages.
+  - **Other problems:** any problem the API reports that isn't tied to the zip code, days or units is shown in plain words just above the form, with no averages.
+  - **No data:** when the API says no weather data is available for the location, the page shows that message and no averages.
+  - **Service down:** when the API says weather data can't be fetched right now, the page shows that message and no averages.
+  - **Averages service can't be reached:** when the page can't reach the Averages API at all (for example it is offline or the connection drops), or gets no answer within about 20 seconds, it shows 'The averages service can't be reached right now. Please try again in a few minutes.' and no averages.
   - **Where it runs:** the page must work when opened in a browser, including when it and the API are served separately.
 - [Idea] Pick any past dates: let a user ask for averages over a chosen past period (for example March 2024) instead of only days back from today.
