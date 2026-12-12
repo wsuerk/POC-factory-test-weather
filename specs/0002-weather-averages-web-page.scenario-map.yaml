@@ -1,0 +1,11 @@
+SC0006:
+  - ui: averages page › shows imperial averages with dates, rounded values, units and the credit
+SC0007:
+  - ui: averages page › shows metric averages with the missing-data message and an unavailable measurement
+SC0008:
+  - ui: averages page › shows the rejected zip and days messages next to their fields with no averages
+SC0009:
+  - ui: averages page › shows the no-data message for a location without weather data and no averages
+SC0010:
+  - ui: averages page › shows the waiting state, then the unreachable message when the request fails
+  - ui: averages page › shows the unreachable message when the service gives no answer within 20 seconds
