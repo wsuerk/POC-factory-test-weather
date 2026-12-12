@@ -1,0 +1,29 @@
+# Files git should not track. Setup adds each stack's build output.
+.idea/
+.vscode/
+
+# api/ (Java, Maven): build output, test, architecture and PIT mutation reports all live under target/
+api/target/
+build/
+
+# ui/ (Angular, npm)
+ui/node_modules/
+ui/dist/
+ui/coverage/
+ui/.angular/
+ui/out-tsc/
+# Jest and Playwright JUnit reports, Stryker mutation reports
+ui/reports/
+ui/.stryker-tmp/
+ui/stryker.log
+# Playwright artifacts
+ui/test-results/
+ui/playwright-report/
+ui/blob-report/
+ui/playwright/.cache/
+
+# OS and logs
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

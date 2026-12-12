@@ -1,0 +1,209 @@
+# The default factory a setup factory item starts from: the P1 factory plus the lint, architecture and mutation
+# checks on the product line, and an operations line for operational items (scripts, tools, docker files, pipelines).
+# The Millwright writes the check scripts, sets the zones from the folder structure and sets test-reports. Every file
+# belongs to a zone: whatever no other zone owns belongs to the operations zone, the catch-all.
+version: 1
+
+lines:
+  - { id: product, name: Product line, kinds: [feature] }
+  - { id: operations, name: Operations line, kinds: [operational] }
+
+phases:
+  - { id: shape, name: Shape }
+  - { id: build, name: Build }
+  - { id: review, name: Review }
+  - { id: merge-spec, name: Merge spec }
+  - { id: finish-item, name: Finish item }
+  - { id: ops-plan, name: Plan, line: operations }
+  - { id: ops-build, name: Build, line: operations }
+  - { id: ops-verify, name: Verify, line: operations }
+  - { id: ops-review, name: Review, line: operations }
+  - { id: ops-publish, name: Publish, line: operations }
+
+zones:
+  specs: ['specs/**']
+  # api/: the Spring Boot API (ADR 0002). Scenario tests are *IT classes and the `it` package; the architecture
+  # rules are the `architecture` test package; every other test is a unit test.
+  api-scenario-tests: { include: ['api/src/test/**/*IT.java', 'api/src/test/**/it/**'], exclude: ['api/src/test/**/architecture/**'] }
+  api-unit-tests: { include: ['api/src/test/**'], exclude: ['api/src/test/**/*IT.java', 'api/src/test/**/it/**', 'api/src/test/**/architecture/**'] }
+  api-architecture-rules: ['api/src/test/**/architecture/**']
+  api-source: ['api/src/main/**']
+  api-dependencies: ['api/pom.xml']
+  # ui/: the Angular web page. Scenario tests are the Playwright tests in e2e/; unit tests are *.spec.ts next to the
+  # code; the architecture rules are the dependency-cruiser config.
+  ui-scenario-tests: ['ui/e2e/**']
+  ui-unit-tests: ['ui/src/**/*.spec.ts']
+  ui-architecture-rules: ['ui/.dependency-cruiser.cjs']
+  ui-source: { include: ['ui/src/**', 'ui/public/**'], exclude: ['ui/src/**/*.spec.ts'] }
+  ui-dependencies: ['ui/package.json']
+  decisions: ['docs/adr/**']
+  factory: ['.factory-manager/**', '.claude/**']
+  build-and-ci: ['api/mvnw', 'api/mvnw.cmd', 'api/.mvn/**', 'ui/angular.json', 'ui/package-lock.json']
+  docs: { include: ['docs/**', 'README.md'], exclude: ['docs/adr/**'] }
+  operations: { catch-all: true }
+
+stations:
+  - id: spec-station
+    name: Spec station
+    kind: agent
+    phase: shape
+    role: spec-station
+    attempts: 3
+    fence:
+      { specs: write, api-scenario-tests: read, ui-scenario-tests: read, api-unit-tests: read, ui-unit-tests: read, api-architecture-rules: read, ui-architecture-rules: read, api-source: read, ui-source: read, decisions: read, build-and-ci: read, api-dependencies: read, ui-dependencies: read, docs: read, operations: read }
+
+  - id: test-writer
+    name: Test-writer
+    kind: agent
+    phase: build
+    role: test-writer
+    attempts: 3
+    verification: [tests]
+    fence:
+      { specs: read, api-scenario-tests: write, ui-scenario-tests: write, decisions: read, build-and-ci: read, api-dependencies: read, ui-dependencies: read, docs: read, operations: read }
+
+  - id: implementer
+    name: Implementer
+    kind: agent
+    phase: build
+    role: implementer
+    attempts: 3
+    fence:
+      { specs: read, api-scenario-tests: read, ui-scenario-tests: read, api-unit-tests: write, ui-unit-tests: write, api-architecture-rules: read, ui-architecture-rules: read, api-source: write, ui-source: write, decisions: read, build-and-ci: read, api-dependencies: read, ui-dependencies: read, docs: read, operations: read }
+
+  - id: build-and-test
+    name: Build and test
+    kind: check
+    phase: build
+    check: script
+    script: .factory-manager/scripts/build-and-test.sh
+    on_fail: implementer
+    reports: tests
+
+  - id: lint
+    name: Lint
+    kind: check
+    phase: build
+    check: script
+    script: .factory-manager/scripts/lint.sh
+    on_fail: implementer
+
+  - id: architecture
+    name: Architecture
+    kind: check
+    phase: build
+    check: script
+    script: .factory-manager/scripts/architecture.sh
+    on_fail: implementer
+
+  - id: mutation
+    name: Mutation
+    kind: check
+    phase: build
+    check: script
+    script: .factory-manager/scripts/mutation.sh
+    verification: [tests]
+    on_fail: implementer
+
+  - id: reviewer
+    name: Reviewer
+    kind: agent
+    phase: review
+    role: reviewer
+    attempts: 1
+    fence:
+      { specs: read, api-scenario-tests: read, ui-scenario-tests: read, api-unit-tests: read, ui-unit-tests: read, api-architecture-rules: read, ui-architecture-rules: read, api-source: read, ui-source: read, decisions: read, build-and-ci: read, api-dependencies: read, ui-dependencies: read, docs: read, operations: read }
+    on_fail: implementer
+
+  - id: pr
+    name: PR
+    kind: check
+    phase: merge-spec
+    check: open-pr
+
+  - id: feature-branch-gate
+    name: Feature branch gate
+    kind: merge-gate
+    phase: merge-spec
+    merge-into: feature-branch
+    applies_to: multi-spec
+
+  - id: main-branch-gate
+    name: Main branch gate
+    kind: merge-gate
+    phase: finish-item
+    merge-into: main-line
+
+  - id: ops-planner
+    name: Operations planner
+    kind: agent
+    phase: ops-plan
+    line: operations
+    role: operations-planner
+    attempts: 3
+    fence:
+      { specs: write, api-scenario-tests: read, ui-scenario-tests: read, api-unit-tests: read, ui-unit-tests: read, api-architecture-rules: read, ui-architecture-rules: read, api-source: read, ui-source: read, decisions: read, build-and-ci: read, api-dependencies: read, ui-dependencies: read, docs: read, operations: read }
+
+  - id: operations-agent
+    name: Operations agent
+    kind: agent
+    phase: ops-build
+    line: operations
+    role: operations-agent
+    attempts: 3
+    fence:
+      { specs: read, api-scenario-tests: read, ui-scenario-tests: read, api-unit-tests: read, ui-unit-tests: read, api-architecture-rules: read, ui-architecture-rules: read, api-source: read, ui-source: read, decisions: read, build-and-ci: read, api-dependencies: read, ui-dependencies: read, docs: read, operations: write }
+
+  - id: verify
+    name: Verify
+    kind: check
+    phase: ops-verify
+    line: operations
+    check: done-when
+    verification: [check]
+    on_fail: operations-agent
+
+  - id: ops-reviewer
+    name: Reviewer
+    kind: agent
+    phase: ops-review
+    line: operations
+    role: reviewer
+    attempts: 1
+    fence:
+      { specs: read, api-scenario-tests: read, ui-scenario-tests: read, api-unit-tests: read, ui-unit-tests: read, api-architecture-rules: read, ui-architecture-rules: read, api-source: read, ui-source: read, decisions: read, build-and-ci: read, api-dependencies: read, ui-dependencies: read, docs: read, operations: read }
+    on_fail: operations-agent
+
+  - id: ops-pr
+    name: PR
+    kind: check
+    phase: ops-publish
+    line: operations
+    check: open-pr
+
+  - id: ops-main-branch-gate
+    name: Main branch gate
+    kind: merge-gate
+    phase: ops-publish
+    line: operations
+    merge-into: main-line
+
+foreman:
+  role: foreman
+  authority: {} # empty: every kind of maintenance request escalates
+
+maintenance-station:
+  role: maintenance-station
+  attempts: 1
+
+settings:
+  scenario-approval: manual
+  merge-type.feature-branch-gate: squash
+  merge-type.main-branch-gate: squash
+  foreman.loop-limit: 3
+  merge-type.ops-main-branch-gate: squash
+  test-reports: ['api/target/surefire-reports/TEST-*.xml', 'api/target/failsafe-reports/TEST-*.xml', 'ui/reports/junit/*.xml']
+
+guardrails:
+  fences: on
+  holdout-tests: on

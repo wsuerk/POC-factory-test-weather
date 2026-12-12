@@ -1,0 +1,13 @@
+* text=auto
+
+# Shell scripts run in a Unix shell (Git Bash on Windows too): always LF.
+*.sh text eol=lf
+mvnw text eol=lf
+
+# Windows scripts keep CRLF.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+*.ico binary
+*.png binary
+*.jar binary
