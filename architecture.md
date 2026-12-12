@@ -19,6 +19,7 @@ Both folders sit at the top of the repo.
 - The web page doesn't check input itself. It relies on the API's errors and shows them next to the matching fields.
 - The web page shows the Open-Meteo CC BY 4.0 credit as the API returns it, always with the results.
 - The web page's unit labels follow the units the API returns; it doesn't convert or relabel values itself.
+- The API returns averages at full precision; rounding for display is done by the web page, not the API.
 - The web page gives up waiting for the API after about 20 seconds (longer than the API's own 10-second wait for Open-Meteo). If it gets no answer in that time, or can't reach the API at all, it shows a plain 'the averages service can't be reached right now' message.
 - The web page only ever shows the answer to the latest request: earlier results and errors are cleared when a new request starts.
 - The web page must work when opened in a browser, including when it and the API are served separately.
@@ -33,6 +34,7 @@ Both folders sit at the top of the repo.
 
 ## Averages API constraints
 - **Zip code to location:** the API turns a US zip code into a latitude and longitude using a bundled public table of US zip code centre points (for example the Census ZCTA list), shipped with the API. This needs no extra network call or key. A zip code that isn't in the table is an invalid-input error on the zip field.
+- **Local dates:** 'today' and 'yesterday' are decided in the local time zone of the zip code's location, not the server's time zone or UTC, and the period's dates are given as calendar dates in that local time. Working out the time zone must need no API key or paid service.
 - **No caching:** fetched results are not kept, not even for a short time. Every request calls Open-Meteo fresh. Caching may be added later if Open-Meteo's usage limits become a problem.
 - **Timeout:** the API waits about 10 seconds for Open-Meteo. If it can't be reached or hasn't answered in that time, the API returns the 'weather data can't be fetched right now' error.
 - **Credit:** every successful response carries an attribution field with the Open-Meteo CC BY 4.0 credit text and a link to Open-Meteo.
