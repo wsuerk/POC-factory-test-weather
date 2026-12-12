@@ -1,0 +1,35 @@
+<h1>Weather averages</h1>
+@if (error()?.form; as message) {
+  <p data-testid="form-error" role="alert">{{ message }}</p>
+}
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <p>
+    <label for="zip">Zip code</label>
+    <input id="zip" type="text" formControlName="zip" autocomplete="postal-code" />
+    @if (error()?.fields?.zip; as message) {
+      <span data-testid="zip-error">{{ message }}</span>
+    }
+  </p>
+  <p>
+    <label for="days">Days</label>
+    <input id="days" type="text" inputmode="numeric" formControlName="days" />
+    @if (error()?.fields?.days; as message) {
+      <span data-testid="days-error">{{ message }}</span>
+    }
+  </p>
+  <fieldset>
+    <legend>Units</legend>
+    <label><input type="radio" formControlName="units" value="imperial" /> Imperial</label>
+    <label><input type="radio" formControlName="units" value="metric" /> Metric</label>
+    @if (error()?.fields?.units; as message) {
+      <span data-testid="units-error">{{ message }}</span>
+    }
+  </fieldset>
+  <button type="submit" [disabled]="fetching()">Get averages</button>
+</form>
+@if (fetching()) {
+  <p data-testid="fetching" role="status">Fetching averages…</p>
+}
+@if (result(); as averages) {
+  <app-averages-results [result]="averages" />
+}

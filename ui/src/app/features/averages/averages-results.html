@@ -1,0 +1,20 @@
+<section data-testid="results">
+  <p>
+    From <span data-testid="period-start">{{ result().startDate }}</span> to
+    <span data-testid="period-end">{{ result().endDate }}</span>
+  </p>
+  <dl>
+    @for (row of rows(); track row.key) {
+      <div [attr.data-testid]="'average-' + row.key">
+        <dt>{{ row.label }}</dt>
+        <dd [attr.data-testid]="row.key + '-value'">{{ row.average | averageValue: row.decimals }}</dd>
+      </div>
+    }
+  </dl>
+  @if (result().missingData; as missingData) {
+    <p data-testid="missing-data">{{ missingData }}</p>
+  }
+  <p>
+    <a data-testid="attribution" [href]="result().attribution.url">{{ result().attribution.text }}</a>
+  </p>
+</section>
